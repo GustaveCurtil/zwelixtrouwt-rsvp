@@ -1,7 +1,21 @@
 <?php
 
+use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\GuestController;
+use App\Http\Controllers\InvitationController;
+use App\Http\Controllers\NavigationController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
+Route::get('/', [NavigationController::class, 'welcome'])->name('welcome');
+Route::get('/rsvp', [NavigationController::class, 'rsvp'])->name('rsvp');
+Route::get('/website', [NavigationController::class, 'website'])->name('website');
+Route::get('/alreeds-aangemeld', [NavigationController::class, 'alreadySubmitted'])->name('already-submitted');
+
+Route::get('/ja', [DashboardController::class, 'dashboard'])->name('ja');
+
+Route::get('/speciale-uitnodiging-voor-jou', [InvitationController::class, 'invitation']);
+Route::get('/een-uitnodiging-voor-een-trouwfeest', [InvitationController::class, 'invitation']);
+Route::get('/feest-feest-feest-feest', [InvitationController::class, 'invitation']);
+
+Route::post('/rsvp/antwoord', [GuestController::class, 'answer'])->name('answer');
+Route::get('/vergeet-me', [GuestController::class, 'forgetGuest'])->name('forget');
