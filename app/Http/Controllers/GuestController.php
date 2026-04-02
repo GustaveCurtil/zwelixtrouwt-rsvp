@@ -36,9 +36,40 @@ class GuestController extends Controller
         }
     }
 
+    public function signin(Request $request) 
+    {
+        $validated = $request->validate([
+            'first_name' => 'required|string|max:255',
+            'email' => 'required|email',
+        ]);
+
+        $guest = Guest::where('email', $validated['email'])
+            ->where('first_name', $validated['first_name'])
+            ->first();
+
+        if (!$guest) {
+            return redirect()->back()
+                ->withErrors(['email' => 'E-mailadres en naam komen niet overeen.'])
+                ->withInput();
+        } else {
+            session(['guest_id' => $guest->id]);
+            session()->forget('invitation_slug');
+            return redirect()->route('website');
+        }
+        
+
+    }
+
     public function forgetGuest()
     {
+        $slug = session('invitation_slug');
+
         session()->forget('guest_id');
+
+        if ($slug) {
+            return redirect('/' . $slug);
+        }
+
         return redirect('/');
     }
 }

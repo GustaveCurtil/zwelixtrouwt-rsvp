@@ -8,7 +8,9 @@
 </head>
 <body>
     <h1>Zwelixtrouwt.nl</h1>
-    <form action="{{'logout'}}" method="POST"><a href="{{'welcome'}}">www.zwelix.nl</a> | <a href="{{'website'}}">www.zwelix.nl/website</a>  | <button type="submit">uitmelden</button></form>
+    <form action="{{'logout'}}" method="POST">@csrf <a href="{{'welcome'}}">www.zwelix.nl</a> @auth| <a href="{{'website'}}">www.zwelix.nl/website</a>  |  <button type="submit">uitmelden</button>@endauth</form>
+    
+    @auth 
     <h3>Uitnodigingslinken</h3>
     <p>Voor dit: {{ url('speciale-uitnodiging-voor-jou') }}</p>
     <p>Voor dateen: {{ url('een-uitnodiging-voor-een-trouwfeest') }}</p>
@@ -62,5 +64,21 @@
 
         @endforeach        
     </section>
+    @else
+    <h3>Aanmelden</h3>
+    <form action="/login" method="post">
+        @csrf
+        <input type="text" name="name" placeholder="naam">
+        <input type="password" name="password" id="password" placeholder="wachtwoord">
+        <button type="submit">Welkom</button>
+        @if($errors->any())
+            <ul>
+                @foreach($errors->all() as $error)
+                    <li>{{ $error }}</li>
+                @endforeach
+            </ul>
+        @endif
+    </form>
+    @endauth
 </body>
 </html>

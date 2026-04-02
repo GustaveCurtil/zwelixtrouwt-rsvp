@@ -4,6 +4,7 @@ use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\GuestController;
 use App\Http\Controllers\InvitationController;
 use App\Http\Controllers\NavigationController;
+use App\Http\Controllers\UserController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', [NavigationController::class, 'welcome'])->name('welcome');
@@ -18,4 +19,9 @@ Route::get('/een-uitnodiging-voor-een-trouwfeest', [InvitationController::class,
 Route::get('/feest-feest-feest-feest', [InvitationController::class, 'invitation']);
 
 Route::post('/rsvp/antwoord', [GuestController::class, 'answer'])->name('answer');
+Route::post('/rsvp/aanmelden', [GuestController::class, 'signin'])->name('signin');
 Route::get('/vergeet-me', [GuestController::class, 'forgetGuest'])->name('forget');
+
+// Route::get('/lolilol', [UserController::class, 'createUsers']);
+Route::post('/login', [UserController::class, 'login'])->name('login');
+Route::post('/logout', [UserController::class, 'logout'])->name('logout');

@@ -19,8 +19,8 @@ class NavigationController extends Controller
         $guest = $guestId ? Guest::find($guestId) : null;
         $invitation = null;
         if ($guest) {
-            if ($guest->hasSubmitted()) {
-                return redirect()->route('already-submitted');
+            if ($guest->email) {
+                return redirect()->route('website');
             }
             if ($guest->invitation_slug === 'speciale-uitnodiging-voor-jou') {
                 $invitation = 'A';

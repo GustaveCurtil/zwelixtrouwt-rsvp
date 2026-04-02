@@ -8,8 +8,8 @@
 </head>
 <body>
     <h1>Zwelixtrouwt.nl</h1>
-    <p>Hier komt de alreeds geziene flow (inhoud nog te bepalen)</p>
-    <p>... om uit te komen op deze knop:</p>
-    <a href="{{route('rsvp')}}"><button>Knop naar RSVP</button></a>
+    <p>Deze pagina zal zijn zoals we al eerder hebben gedaan. Klikken doorheen de verschillende lagen van de pagina...</p>
+    <p>... om dan uit te komen op deze knop:</p>
+    <a href="{{route('rsvp')}}"><button>Ik wil komen!</button></a>
 </body>
 </html>
