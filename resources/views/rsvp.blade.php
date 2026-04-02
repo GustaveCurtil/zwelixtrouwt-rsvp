@@ -4,77 +4,82 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Zwelix trouwt ☼ rsvp</title>
+    <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    <link rel="stylesheet" href="{{asset('css/rsvp.css')}}">
+    <title>Zwelix trouwt ♥ rsvp</title>
 </head>
 <body>
-    <h1>Zwelixtrouwt.nl</h1>
-    <a href="{{route('welcome')}}">terug</a>
-    <p>Na de intro, kom je terecht op deze pagina.</p>
-    <p>Als je hier binnenkomt zonder uitnodigingslink, kan je enkel binnen via een eerder opgegeven e-mailadres.</p>
-    @if ($guest && $invitation)
-        <p>Jij hebt een uitnodiging gekregen - PROFICIAT - ...
-        <br>... met dees achtevoegsel → <b>/{{$guest->invitation_slug}}</b></p>
-        <form action="/rsvp/antwoord" method="post">
-            @csrf
-            <label for="first-name">Voornaam: </label><br>
-            <input type="text" name="first_name" id="first-name" placeholder="bv. Felix" required value="{{ old('first_name') }}"><br>
-            <label for="last-name">Achternaam: </label><br>
-            <input type="text" name="last_name" id="last-name" placeholder="bv. Kalala" required value="{{ old('last_name') }}"><br>
-            <label for="email">E-mailadres (2x)</label><br>
-            <input type="email" name="email" id="email" placeholder="e-mailadres" required value="{{ old('email') }}"><br>
-            <input type="email" name="email_confirmation" id="email-confirmation" placeholder="e-mailadres herhalen" required value="{{ old('email_confirmation') }}">
+    <main>
+        <section>
+            <h1>RSVP</h1>
+            <p><a href="{{route('welcome')}}">terug naar startpagina</a></p>
             <br>
-            <label>Ceremonie (datum + uur): </label><br>
-            <input type="radio" name="coming_to_option_1" id="option1yes" value="1"><label for="option1yes">ik kom</label>
-            <input type="radio" name="coming_to_option_1" id="option1no" value="0" required><label for="option1no">ik kom niet</label>
-            <input type="radio" name="coming_to_option_1" id="option1maybe" value="" disabled><label for="option1maybe">misschien</label>
-            <br>
-            <label>Diner (datum + uur): </label><br>
-            <input type="radio" name="coming_to_option_2" id="option2yes" value="1"><label for="option2yes">ik kom</label>
-            <input type="radio" name="coming_to_option_2" id="option2no" value="0" required><label for="option2no">ik kom niet</label>
-            <input type="radio" name="coming_to_option_2" id="option2maybe" value="" disabled><label for="option2maybe">misschien</label>
-            <br>
-            <label>Trouwdiner (datum + uur): </label><br>
-            <input type="radio" name="coming_to_option_3" id="option3yes" value="1"><label for="option3yes">ik kom</label>
-            <input type="radio" name="coming_to_option_3" id="option3no" value="0" required><label for="option3no">ik kom niet</label>
-            <input type="radio" name="coming_to_option_3" id="option3maybe" value="" disabled><label for="option3maybe">misschien</label>
-            <br>
-            <label>Feest (datum + uur): </label><br>
-            <input type="radio" name="coming_to_option_4" id="option4yes" value="1"><label for="option4yes">ik kom</label>
-            <input type="radio" name="coming_to_option_4" id="option4no" value="0" required><label for="option4no">ik kom niet</label>
-            <input type="radio" name="coming_to_option_4" id="option4maybe" value="" disabled><label for="option4maybe">misschien</label>
-            <br>
-            <button type="submit">Indienen</button>
-            @if(session('error'))
-                <p>
-                    {{ session('error') }}
-                </p>
-            @endif
+            @if ($guest && $invitation)
+            <h3>Graag een antwoord</h3>
+            <form action="/rsvp/antwoord" method="post">
+                @csrf
+                <label for="first-name">Voornaam: </label>
+                <input type="text" name="first_name" id="first-name" placeholder="bv. Felix" required value="{{ old('first_name') }}">
+                <label for="last-name">Achternaam: </label>
+                <input type="text" name="last_name" id="last-name" placeholder="bv. Kalala" required value="{{ old('last_name') }}">
+                <label for="email">E-mailadres (2x)</label>
+                <input type="email" name="email" id="email" required value="{{ old('email') }}">
+                <input type="email" name="email_confirmation" id="email-confirmation" required value="{{ old('email_confirmation') }}">
+                
+                <label>Ceremonie (datum + uur): </label>
+                <label for="option1yes"><input type="radio" name="coming_to_option_1" id="option1yes" value="1" {{ old('coming_to_option_1') == '1' ? 'checked' : '' }}>ik kom</label>
+                <label for="option1no"><input type="radio" name="coming_to_option_1" id="option1no" value="0" required {{ old('coming_to_option_1') == '0' ? 'checked' : '' }}>ik kom niet</label>
+                
+                <label>Diner (datum + uur): </label>
+                <label for="option2yes"><input type="radio" name="coming_to_option_2" id="option2yes" value="1" {{ old('coming_to_option_2') == '1' ? 'checked' : '' }}>ik kom</label>
+                <label for="option2no"><input type="radio" name="coming_to_option_2" id="option2no" value="0" {{ old('coming_to_option_2') == '0' ? 'checked' : '' }} required>ik kom niet</label>
+                
+                <label>Trouwdiner (datum + uur): </label>
+                <label for="option3yes"><input type="radio" name="coming_to_option_3" id="option3yes" value="1" {{ old('coming_to_option_3') == '1' ? 'checked' : '' }}>ik kom</label>
+                <label for="option3no"><input type="radio" name="coming_to_option_3" id="option3no" value="0" {{ old('coming_to_option_3') == '0' ? 'checked' : '' }} required>ik kom niet</label>
+                
+                <label>Feest (datum + uur): </label>
+                <label for="option4yes"><input type="radio" name="coming_to_option_4" id="option4yes" value="1" {{ old('coming_to_option_4') == '1' ? 'checked' : '' }}>ik kom</label>
+                <label for="option4no"><input type="radio" name="coming_to_option_4" id="option4no" value="0" {{ old('coming_to_option_4') == '0' ? 'checked' : '' }} required>ik kom niet</label>
+                
+                <label for="allergens">Allergenen of andere dingen: </label>
+                <textarea name="allergens" id="allergens" cols="30" rows="10">{{ old('allergens')}}</textarea>
+                @if(session('error'))
+                        <p class="error">
+                            {{ session('error') }}
+                        </p>
+                    @endif
 
-            <!-- Validation errors -->
-            @if($errors->any())
-                <ul>
-                    @foreach($errors->all() as $error)
-                        <li>{{ $error }}</li>
-                    @endforeach
-                </ul>
+                    <!-- Validation errors -->
+                    @if($errors->any())
+                        <ul class="error">
+                            @foreach($errors->all() as $error)
+                                <li>{{ $error }}</li>
+                            @endforeach
+                        </ul>
+                    @endif
+                <button type="submit">Indienen</button>
+            </form>
             @endif
-        </form>
-    @endif
-    <h3>Ik heb mij al aangemeld</h3>
-    <form action="{{ route('signin') }}" method="POST">
-        @csrf
-        <input type="text" name="first_name" placeholder="voornaam" required>
-        <input type="email" name="email" id="email" placeholder="e-mailadres" required>
-        <button type="submit">ga verder</button>
-        <a href="mailto:gustave.curtil@tutanota.com">Geraak je niet binnen?</a>
-        @if($errors->any())
-            <ul>
-                @foreach($errors->all() as $error)
-                    <li>{{ $error }}</li>
-                @endforeach
-            </ul>
-        @endif
-    </form>
+            <br>
+            <h3>Ik heb mij al is aangemeld</h3>
+            <br>
+            <form action="{{ route('signin') }}" method="POST">
+                @csrf
+                <input type="text" name="first_name" placeholder="voornaam" required>
+                <input type="email" name="email" id="email" placeholder="e-mailadres" required>
+                <button type="submit">ga verder</button>
+                <p style="font-size: 0.9rem">Geraak je niet binnen? Contacteer
+                    <br><a href="mailto:gustave.curtil@tutanota.com">gustave.curtil@tutanota.com</a></p>
+                @if($errors->any())
+                    <ul>
+                        @foreach($errors->all() as $error)
+                            <li>{{ $error }}</li>
+                        @endforeach
+                    </ul>
+                @endif
+            </form>
+        </section>
+    </main>
 </body>
 </html>

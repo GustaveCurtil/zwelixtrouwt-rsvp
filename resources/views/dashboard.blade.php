@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Zwelix trouwt ☼ ja</title>
+    <title>Zwelix trouwt ♥ ja</title>
 </head>
 <body>
     <h1>Zwelixtrouwt.nl</h1>
@@ -59,6 +59,7 @@
                     <li>komt voor optie 2: @if ($guest->coming_to_option_2 === 1) ja @elseif ($guest->coming_to_option_2 === 0) nee @else was geen optie @endif</li>
                     <li>komt voor optie 3: @if ($guest->coming_to_option_3 === 1) ja @elseif ($guest->coming_to_option_3 === 0) nee @else was geen optie @endif</li>
                     <li>komt voor optie 4: @if ($guest->coming_to_option_4 === 1) ja @elseif ($guest->coming_to_option_4 === 0) nee @else was geen optie @endif</li>
+                    <li>Allergenen: {{$guest->allergens}}</li>
                 </ul>                
             </div>
 

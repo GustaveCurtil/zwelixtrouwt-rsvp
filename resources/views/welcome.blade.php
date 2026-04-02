@@ -2,14 +2,110 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta http-equiv="X-UA-Compatible" content="ie=edge">
-    <title>Zwelix trouwt ☼</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#fcfbf7"/>
+    <meta property="og:image" content="/cover2.png">
+    <link rel="stylesheet" href="{{asset('css/style.css')}}">
+    <link rel="stylesheet" href="{{asset('css/intro.css')}}">
+    <script src="{{asset('js/intro.js')}}" defer></script>
+    <title>Zwelix trouwt ♥</title>
 </head>
 <body>
-    <h1>Zwelixtrouwt.nl</h1>
-    <p>Deze pagina zal zijn zoals we al eerder hebben gedaan. Klikken doorheen de verschillende lagen van de pagina...</p>
-    <p>... om dan uit te komen op deze knop:</p>
-    <a href="{{route('rsvp')}}"><button>Ik wil komen!</button></a>
+    <div id="kaart">
+    </div>
+    <section id="eerste" data-knop="OKER">
+            <h1>Save The Date</h1>
+            <p>15 augustus 2026</p>
+            <p>Tombeek</p>
+    </section>
+    <section class="negeer">
+        <p><a data-lang="NL" id="nl">NL</a> / <a data-lang="FR" id="fr">FR</a> / <a data-lang="ENG" id="eng">ENG</a></p>  
+    </section>
+    <section  data-knop="ja-woord">
+        <span class="NL">
+            <h2>3 december 2023</h2>
+            <br>
+            <p>Hoewel wij hadden afgesproken om <i>nooit</i> te trouwen, gooide één magisch weekend vol mijlpalen roet in het eten.
+                <br>Wat volgde: een impulsief huwelijksaanzoek in bed (slaapmuts en nachtbeugel nog aan),
+                <br>minuutje ongeloof,
+                <br>een ja-woord.</p>
+        </span>
+        <span class="FR">
+            <h2>3 décembre 2023</h2>
+            <br>
+            <p>Même si nous avions juré de ne <i>jamais</i> nous marier, un week-end magique rempli d’étapes marquantes a tout chamboulé.
+                <br>S’en est suivi une demande en mariage impulsive, au lit (bonnet de nuit et gouttière encore en place), une minute d’incrédulité, puis un “oui”.
+            </p>
+        </span>
+        <span class="ENG">
+            <h2>December 3<sup>rd</sup>, 2023</h2>
+            <br>
+            <p>Although we once agreed we’d <i>never</i> get married, one magical weekend full of milestones threw a wrench in that plan. What followed: an impulsive proposal in bed (nightcap and retainer still on), a minute of disbelief, and then a “yes.”</p>
+        </span>
+    </section>
+    <section id="tweede"  data-knop="MOOI">
+        <img src="{{asset('intromedia/zweezegtja1.jpeg')}}" alt="">
+    </section>
+    <section  data-knop="MOH!">
+        <img src="{{asset('intromedia/zweezegtja2.jpeg')}}" alt="">
+    </section>
+    <section  data-knop="terug">
+        <img src="{{asset('intromedia/zweezegtja3.jpeg')}}" alt="">
+    </section>
+    <section>
+        <span class="NL">
+            <p>Sindsdien hebben we bewust onze tijd genomen,<br>het idee wat laten rijpen,<br>voorzichtig beginnen dromen.</p>
+        </span>
+        <span class="FR">
+            <p>Depuis, nous avons pris le temps de laisser mûrir l’idée et de commencer à rêver doucement.</p>
+        </span>
+        <span class="ENG">
+            <p>Since then, we’ve taken our time, let the idea settle, and slowly started to dream.</p>
+        </span>
+    </section>
+    <section  data-knop="DONE!" id="last">
+        <span class="NL">
+            <h2>15 augustus 2026</h2>
+            <br>
+            <p>Graag nodigen we je dan uit op ons trouwgebeuren.
+            <br>Wij zouden vereerd zijn moest je ons dan jouw aanwezigheid en energie willen schenken.
+            <br>Ons feest gaat door in het pittoreske Tombeek, op een steenworp van Brussel.
+            <br>Verwacht je aan betere outfits, betere kapsels en betere foto’s!
+            <br>Wij beginnen plannen te smeden en af te tellen!
+            <br><br>Liefs,
+            <br>Zoë & Felix
+            </p>
+        </span>
+        <span class="FR">
+            <h2>15 août 2026</h2>
+            <br>
+            <p>Nous serions ravis de t’inviter à notre mariage. Ta présence et ton énergie seraient un vrai cadeau pour nous.
+            <br>La fête aura lieu à Tombeek, un village pittoresque à deux pas de Bruxelles.
+            <br>Prépare-toi à de plus belles tenues, de plus belles coiffures et de plus belles photos!
+            <br>Nous commençons à planifier et à compter les jours!
+            <br><br>Love,
+            <br>Zoë & Felix
+            </p>
+        </span>
+        <span class="ENG">
+            <h2>August 15<sup>th</sup>, 2026</h2>
+            <br>
+            <p>We’d love to invite you to celebrate our wedding with us. It would mean the world to have your presence and your energy there.
+            <br>The party will take place in picturesque Tombeek, just a stone’s throw from Brussels.
+            <br>Expect better outfits, better hair, and better photos!
+            <br>We’re starting to plan and count down the days!
+            <br><br>Love,
+            <br>Zoë & Felix
+            </p>
+        </span>
+        <div id="buttons">
+            <a href="{{route('rsvp')}}"><button>
+                <span class="NL">Ik wil komen!</span>
+                <span class="FR">Je veux venir!</span>
+                <span class="ENG">Count me in!</span>
+            </button></a>
+            </button>
+        </div>
+    </section>
 </body>
 </html>

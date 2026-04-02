@@ -18,6 +18,7 @@ class GuestController extends Controller
             'coming_to_option_2' => 'nullable|in:0,1',
             'coming_to_option_3' => 'nullable|in:0,1',
             'coming_to_option_4' => 'nullable|in:0,1',
+            'allergens' => 'nullable'
         ]);
 
         $guestId = session('guest_id');
