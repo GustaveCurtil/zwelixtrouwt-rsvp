@@ -68,6 +68,7 @@
                 @csrf
                 <input type="text" name="first_name" placeholder="voornaam" required>
                 <input type="email" name="email" id="email" placeholder="e-mailadres" required>
+                <label for="aangemeld"><input type="checkbox" name="aangemeld" id="aangemeld" required>Ik heb mij al aangemeld</label>
                 <button type="submit">ga verder</button>
                 <p style="font-size: 0.9rem">Geraak je niet binnen? Contacteer
                     <br><a href="mailto:gustave.curtil@tutanota.com">gustave.curtil@tutanota.com</a></p>
