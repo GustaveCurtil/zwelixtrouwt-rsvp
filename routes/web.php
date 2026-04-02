@@ -21,6 +21,7 @@ Route::get('/feest-feest-feest-feest', [InvitationController::class, 'invitation
 Route::post('/rsvp/antwoord', [GuestController::class, 'answer'])->name('answer');
 Route::post('/rsvp/aanmelden', [GuestController::class, 'signin'])->name('signin');
 Route::get('/vergeet-me', [GuestController::class, 'forgetGuest'])->name('forget');
+Route::get('/nieuwe-gast', [GuestController::class, 'newGuest'])->name('new');
 
 // Route::get('/lolilol', [UserController::class, 'createUsers']);
 Route::post('/login', [UserController::class, 'login'])->name('login');

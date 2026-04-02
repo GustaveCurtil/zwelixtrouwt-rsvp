@@ -10,6 +10,6 @@
     <h1>Zwelixtrouwt.nl</h1>
     <p>Je hebt je al aangemeld via dit toestel. Ben jij een ander persoon?</p>
     <a href="{{route('website')}}"><button>Ga verder met mezelf</button></a>
-    <a href="{{route('forget')}}"><button>Meld aan als iemand anders</button></a> {{$guest->invitation_slug}}
+    <a href="{{route('new')}}"><button>Meld aan als iemand anders</button></a> {{$guest->invitation_slug}}
 </body>
 </html>

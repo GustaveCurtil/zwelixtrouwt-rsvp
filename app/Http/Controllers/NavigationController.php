@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Guest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Redirect;
 
 class NavigationController extends Controller
@@ -15,11 +16,12 @@ class NavigationController extends Controller
 
     public function rsvp()
     {
+        $user = Auth::user();
         $guestId = session('guest_id');
         $guest = $guestId ? Guest::find($guestId) : null;
         $invitation = null;
         if ($guest) {
-            if ($guest->email) {
+            if ($guest->email || $user) {
                 return redirect()->route('website');
             }
             if ($guest->invitation_slug === 'speciale-uitnodiging-voor-jou') {
@@ -53,10 +55,11 @@ class NavigationController extends Controller
 
     public function website()
     {
+        $user = Auth::user();
         $guestId = session('guest_id');
         $guest = $guestId ? Guest::find($guestId) : null;
 
-        if (!$guest || !$guest->hasSubmitted()) {
+        if (!$guest || !$guest->hasSubmitted() && !$user) {
             return redirect()->route('welcome');
         }
 

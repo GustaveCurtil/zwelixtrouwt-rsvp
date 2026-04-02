@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Guest;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Auth;
 
 class GuestController extends Controller
 {
@@ -63,6 +64,18 @@ class GuestController extends Controller
 
     public function forgetGuest()
     {
+        Auth::logout();
+
+
+        session()->forget('guest_id');
+
+        return redirect('/');
+    }
+
+    public function newGuest()
+    {
+        Auth::logout();
+           
         $slug = session('invitation_slug');
 
         session()->forget('guest_id');
